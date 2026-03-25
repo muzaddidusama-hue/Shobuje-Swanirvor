@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রেজিস্ট্রেশন ফর্ম - সৌরবিদ্যুৎ ওয়ার্কশপ</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pure-black: #000000;
+            --dark-green: #0a2e17;
+            --accent-green: #2ecc71;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pure-black);
+            font-family: 'Hind Siliguri', sans-serif;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* সোলার প্যানেল ব্যাকগ্রাউন্ড প্যাটার্ন - অপাসিটি ৩০% (0.3) */
+        .solar-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            grid-template-rows: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 3px;
+            opacity: 0.2; 
+            transform: perspective(1000px) rotateX(20deg);
+        }
+
+        .solar-cell {
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            background: linear-gradient(135deg, rgba(10, 46, 23, 0.5), transparent);
+        }
+
+        /* এনিমেটেড গ্লো */
+        .glow {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: var(--dark-green);
+            filter: blur(150px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.7;
+            animation: move 15s infinite alternate ease-in-out;
+        }
+        
+        .glow-1 { top: -150px; left: -150px; }
+        .glow-2 { bottom: -150px; right: -150px; animation-delay: -3s; }
+
+        @keyframes move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(5vw, 5vh); }
+        }
+
+        /* মোবাইল ভার্সন - এক সাইডে কালো রাখার জন্য গ্লো অ্যাডজাস্টমেন্ট */
+        @media (max-width: 600px) {
+            .glow {
+                width: 300px;
+                height: 300px;
+                opacity: 0.5;
+                filter: blur(70px);
+            }
+            .glow-1 { top: -30px; left: -80px; } /* বাম দিকে সামান্য গ্লো */
+            .glow-2 { bottom: -100px; right: -200px; } /* ডান দিকে সরিয়ে দেওয়া হয়েছে যাতে কালো স্পেস থাকে */
+            
+            .form-header { margin-top: 20px; padding: 20px 15px; width: 95%; }
+            .form-header .title { font-size: 18px; }
+            .container { padding: 20px; width: 95%; }
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 80px;
+        }
+
+        .form-header {
+            position: sticky;
+            top: 0;
+            margin-top: 40px;
+            width: 90%;
+            max-width: 650px;
+            padding: 25px 20px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 100;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-sizing: border-box;
+        }
+
+        .form-header h1 {
+            font-size: 18px;
+            color: var(--accent-green);
+            margin: 0 0 8px 0;
+            font-weight: 400;
+        }
+
+        .form-header .title {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            padding: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            margin-top: 25px;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+        .details {
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: justify;
+            line-height: 1.6;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .header-image {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-group { margin-bottom: 22px; }
+        .form-group label { display: block; margin-bottom: 10px; font-weight: 600; font-size: 15px; color: var(--accent-green); }
+
+        .payment-box {
+            font-size: 14px;
+            background: rgba(46, 204, 113, 0.1);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            margin-bottom: 18px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--accent-green);
+            border: none;
+            border-radius: 12px;
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: #27ae60; transform: translateY(-2px); }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid var(--accent-green);
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="solar-bg" id="solar-grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="wrapper">
+        <header class="form-header">
+            <h1>রেজিস্ট্রেশন ফর্ম</h1>
+            <p class="title">সৌরবিদ্যুৎ ওয়ার্কশপঃ সোলার হাইব্রিড সেক্টরে ব্যবসায়ের আদ্যোপান্ত</p>
+        </header>
+
+        <div class="container">
+            <div class="details">
+                <strong>সবুজে স্বনির্ভর আয়োজিত সৌরবিদ্যুৎ ওয়ার্কশপটি কাদের জন্য?</strong>
+            </div>
+            <div class="details">
+                ১. যারা সৌরবিদ্যুতে ব্যবসা করতে চাচ্ছেন <br> ২. এবং যারা সৌরবিদ্যুৎ ইনস্টল করতে চাচ্ছেন<br><br>
+                বাংলাদেশ সামনে বড় ধরণের বিদ্যুৎ বিভ্রাটের মুখোমুখি হতে যাচ্ছে। সারা বিশ্বে যুদ্ধাবস্থার কারণে বেড়ে যাচ্ছে জ্বালানির দাম, একই সাথে বাড়ছে বিদ্যুতের চাহিদা। ফলশ্রুতিতে খুব দ্রুতই বৃদ্ধি পেতে যাচ্ছে বিদ্যুতের দাম। সেই সাথে লোডশেডিং বৃদ্ধির ফলে বাড়বে বিকল্প জ্বালানির চাহিদা। <br><br>
+                <strong>বাংলাদেশে এই বিকল্প জ্বালানির প্রধান উৎস হচ্ছে সৌরবিদ্যুৎ।</strong> <br><br>
+                সবুজে স্বনির্ভর সৌরবিদ্যুৎ খাতে আগ্রহীদের ব্যবসার বাস্তবসম্মত ধারণা দিতে এবং গুরুত্বপূর্ণ বিষয়াদীর সাথে পরিচিত করিয়ে দিতেই আয়োজন করেছে এই ওয়ার্কশপের।
+            </div>
+
+            <div class="details" style="text-align: center;">
+                <strong>রেজিস্ট্রেশন ফিঃ </strong> ২৫০০ টাকা<br>
+                <strong>তারিখঃ</strong> ৪ঠা এপ্রিল, ২০২৬<br>
+                <strong>স্থানঃ</strong> সবুজে স্বনির্ভর কার্যালয়, আলব্দী ঈদগাহ, মিরপুর ১২, ঢাকা<br>
+                <strong>যোগাযোগঃ </strong> 018 2299 1959 , 015 2154 6444
+            </div>
+
+            <img src="https://i.postimg.cc/C5dW8bcy/Shobuje-Swanirvor-Session-jpg.jpg" alt="Workshop Image" class="header-image">
+
+            <form id="my-form">
+                <div class="form-group">
+                    <label>আপনার নাম</label>
+                    <input type="text" name="Name" class="form-control" placeholder="আপনার নাম লিখুন" required>
+                </div>
+                <div class="form-group">
+                    <label>মোবাইল নাম্বার</label>
+                    <input type="tel" name="Mobile No" class="form-control" placeholder="01XXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>ইমেইল ঠিকানা</label>
+                    <input type="email" name="Email" class="form-control" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>পেশা</label>
+                    <input type="text" name="Occupation" class="form-control" placeholder="যেমন: ব্যবসায়ী/ছাত্র" required>
+                </div>
+                <div class="form-group">
+                    <label>ঠিকানা</label>
+                    <input type="text" name="Address" class="form-control" placeholder="আপনার ঠিকানা লিখুন" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>বিকাশ/নগদ এর শেষ ৪টি সংখ্যা</label>
+                    <div class="payment-box">
+                        অনুগ্রহ করে ফর্ম পুরণের পূর্বে রেজিস্ট্রেশনের ২৫০০/- সেন্ড মানি করুন। সেন্ড মানি করে আপনার বিকাশ/নগদের লাস্ট ৪টি ডিজিট এন্ট্রি দিন।<br><br>
+                        <strong>বিকাশ/নগদ- 01521546444 (Send Money/Cash In)</strong>
+                    </div>
+                    <input type="text" name="bKash/Nagad last 4 digits" class="form-control" placeholder="যেমন: 1234" required>
+                </div>
+
+                <button type="submit" id="submit-btn" class="submit-btn">রেজিস্ট্রেশন করুন</button>
+            </form>
+
+            <div id="success-message" class="success-message">
+                <h2>অভিনন্দন!</h2>
+                <p>আপনার রেজিস্ট্রেশন সফলভাবে সম্পন্ন হয়েছে। শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // সোলার প্যানেল গ্রিড তৈরি
+        const grid = document.getElementById('solar-grid');
+        for (let i = 0; i < 150; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'solar-cell';
+            grid.appendChild(cell);
+        }
+
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyOdg0BagoY9oJaC3dsvTeKFBM3fKcFDU-4yx7yA7DUzOrWiz7Mb79u3EY_hig6W7rj/exec'
+        const form = document.getElementById('my-form')
+        const submitBtn = document.getElementById('submit-btn')
+        const successMsg = document.getElementById('success-message')
+
+        form.addEventListener('submit', e => {
+            e.preventDefault()
+            submitBtn.disabled = true
+            submitBtn.innerHTML = 'প্রসেসিং হচ্ছে...'
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    form.style.display = 'none'
+                    successMsg.style.display = 'block'
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                })
+                .catch(error => {
+                    alert('ভুল হয়েছে! আবার চেষ্টা করুন।')
+                    submitBtn.disabled = false
+                    submitBtn.innerHTML = 'রেজিস্ট্রেশন করুন'
+                })
+        })
+    </script>
+</body>
+</html>
